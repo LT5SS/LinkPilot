@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">链控 LinkPilot</string>
+    <string name="browser_alias_label">链控 (静默路由)</string>
+    <string name="share_alias_label">链控转发</string>
+</resources>

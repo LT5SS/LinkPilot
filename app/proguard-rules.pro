@@ -1,0 +1,5 @@
+-keep class com.linkpilot.app.xposed.** { *; }
+-keep class com.linkpilot.app.privilege.** { *; }
+-keep class com.linkpilot.app.model.** { *; }
+-keep class dev.rikka.shizuku.** { *; }
+-keep class rikka.shizuku.** { *; }

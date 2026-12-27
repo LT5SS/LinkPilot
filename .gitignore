@@ -1,0 +1,35 @@
+# Gradle & Kotlin caches
+.gradle/
+.kotlin/
+build/
+app/build/
+
+# Android build outputs
+dist/
+*.apk
+*.aab
+*.ap_
+*.dex
+
+# Local SDK configuration
+local.properties
+
+# Native build / captures
+captures/
+.externalNativeBuild/
+.cxx/
+
+# JVM crash / replay logs
+hs_err_pid*.log
+replay_pid*.log
+
+# IDE
+.idea/
+*.iml
+*.ipr
+*.iws
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini

@@ -109,5 +109,23 @@ class RuleMatcherTest {
         assertNotNull(shareLink)
         assertEquals("preset-xiaoheihe-post", shareLink!!.rule.id)
         assertEquals("https://c.xiaoheihe.cn/bbs/post_share?link_id=201057121", shareLink.rewrittenUrl)
+
+        val apiShareLink = RuleMatcher.match(
+            "https://api.xiaoheihe.cn/v3/bbs/app/api/web/share?h_camp=link&h_session_id=qjxkoLvEDq7zbQfQ&h_src=YXBwX3NoYXJl&link_id=486773149ca8&new_post_share_style_v2=1",
+            "com.tencent.mobileqq",
+            rules
+        )
+        assertNotNull(apiShareLink)
+        assertEquals("preset-xiaoheihe-post", apiShareLink!!.rule.id)
+        assertEquals("https://c.xiaoheihe.cn/bbs/post_share?link_id=486773149ca8", apiShareLink.rewrittenUrl)
+
+        val alphaNumAppLink = RuleMatcher.match(
+            "https://www.xiaoheihe.cn/app/bbs/link/486773149ca8?h_camp=link",
+            "com.tencent.mobileqq",
+            rules
+        )
+        assertNotNull(alphaNumAppLink)
+        assertEquals("preset-xiaoheihe-post", alphaNumAppLink!!.rule.id)
+        assertEquals("https://c.xiaoheihe.cn/bbs/post_share?link_id=486773149ca8", alphaNumAppLink.rewrittenUrl)
     }
 }

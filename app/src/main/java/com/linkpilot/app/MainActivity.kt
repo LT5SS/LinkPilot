@@ -217,6 +217,12 @@ class MainActivity : ComponentActivity() {
                                 when (tab) {
                                     0 -> AppLinksScreen(
                                         viewModel = vm,
+                                        onExportReport = triggerExportReport
+                                    )
+                                    1 -> RulesScreen(viewModel = vm)
+                                    2 -> ProbeSandboxScreen(viewModel = vm)
+                                    3 -> SettingsScreen(
+                                        viewModel = vm,
                                         onExportBackup = {
                                             val stamp = SimpleDateFormat("yyyyMMdd_HHmm", Locale.US).format(Date())
                                             exportLauncher.launch("linkpilot_backup_$stamp.json")
@@ -224,12 +230,6 @@ class MainActivity : ComponentActivity() {
                                         onImportBackup = {
                                             importLauncher.launch(arrayOf("application/json", "text/plain", "*/*"))
                                         },
-                                        onExportReport = triggerExportReport
-                                    )
-                                    1 -> RulesScreen(viewModel = vm)
-                                    2 -> ProbeSandboxScreen(viewModel = vm)
-                                    3 -> SettingsScreen(
-                                        viewModel = vm,
                                         onExportReport = triggerExportReport,
                                         onShareReport = { vm.shareDiagnosticReport(context) }
                                     )

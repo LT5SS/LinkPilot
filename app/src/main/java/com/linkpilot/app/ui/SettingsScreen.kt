@@ -26,7 +26,9 @@ import androidx.compose.material.icons.filled.BugReport
 import androidx.compose.material.icons.filled.ContentCopy
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Download
+import androidx.compose.material.icons.filled.FolderOpen
 import androidx.compose.material.icons.filled.Refresh
+import androidx.compose.material.icons.filled.SaveAlt
 import androidx.compose.material.icons.filled.Share
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
@@ -64,6 +66,8 @@ import com.linkpilot.app.ui.theme.StatusRed
 @Composable
 fun SettingsScreen(
     viewModel: MainViewModel,
+    onExportBackup: () -> Unit,
+    onImportBackup: () -> Unit,
     onExportReport: () -> Unit,
     onShareReport: () -> Unit
 ) {
@@ -281,6 +285,36 @@ fun SettingsScreen(
                         checked = shareAliasEnabled,
                         onCheckedChange = { viewModel.setAliasEnabled(".ShareRouterAlias", it) }
                     )
+                }
+            }
+
+            // Local Backup & Restore Card
+            Card(modifier = Modifier.fillMaxWidth()) {
+                Column(verticalArrangement = Arrangement.spacedBy(10.dp), modifier = Modifier.padding(14.dp)) {
+                    Text("本地备份与恢复", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
+                    Text(
+                        "将当前全机的链接打开方式与路由配置导出为本地 JSON 文件，方便刷机或重装后一键恢复。",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
+                        Button(
+                            onClick = onExportBackup,
+                            modifier = Modifier.weight(1f)
+                        ) {
+                            Icon(Icons.Default.SaveAlt, contentDescription = null, modifier = Modifier.size(16.dp))
+                            Spacer(Modifier.width(4.dp))
+                            Text("导出备份")
+                        }
+                        OutlinedButton(
+                            onClick = onImportBackup,
+                            modifier = Modifier.weight(1f)
+                        ) {
+                            Icon(Icons.Default.FolderOpen, contentDescription = null, modifier = Modifier.size(16.dp))
+                            Spacer(Modifier.width(4.dp))
+                            Text("导入恢复")
+                        }
+                    }
                 }
             }
 

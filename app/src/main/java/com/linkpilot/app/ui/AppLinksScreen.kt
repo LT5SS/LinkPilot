@@ -23,9 +23,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.ExpandLess
 import androidx.compose.material.icons.filled.ExpandMore
-import androidx.compose.material.icons.filled.FolderOpen
 import androidx.compose.material.icons.filled.Refresh
-import androidx.compose.material.icons.filled.SaveAlt
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.Security
 import androidx.compose.material.icons.filled.SwapHoriz
@@ -72,8 +70,6 @@ import com.linkpilot.app.ui.theme.StatusSlate
 @Composable
 fun AppLinksScreen(
     viewModel: MainViewModel,
-    onExportBackup: () -> Unit,
-    onImportBackup: () -> Unit,
     onExportReport: () -> Unit
 ) {
     val privilege by viewModel.privilegeStatus.collectAsState()
@@ -152,12 +148,6 @@ fun AppLinksScreen(
                 }
             },
             actions = {
-                IconButton(onClick = onExportBackup) {
-                    Icon(Icons.Default.SaveAlt, contentDescription = "导出本地备份")
-                }
-                IconButton(onClick = onImportBackup) {
-                    Icon(Icons.Default.FolderOpen, contentDescription = "导入本地备份")
-                }
                 IconButton(onClick = { viewModel.scanAppLinks() }, enabled = !isScanning) {
                     if (isScanning) {
                         CircularProgressIndicator(modifier = Modifier.size(20.dp), strokeWidth = 2.dp)
